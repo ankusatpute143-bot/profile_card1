@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile Card</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: url('https://image.slidesdocs.com/responsive-images/background/pink-flowers-watercolor-nature-simple-floral-powerpoint-background_58c487484c__960_540.jpg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.3); /* dark overlay for readability */
+    z-index:0;
+}
+
+.card{
+    width:320px;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    text-align:center;
+    position: relative; /* keep card above overlay */
+    z-index:1;
+}
+
+.cover img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+}
+
+.profile{
+    position:relative;
+    margin-top:-50px;
+}
+
+.profile img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:5px solid #ffffff;
+}
+
+.content{
+    padding:15px 20px 20px;
+}
+
+.content h2{
+    font-size:20px;
+    margin-top:10px;
+}
+
+.desc{
+    font-size:13px;
+    color:#777;
+    margin:10px 0;
+}
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:#666;
+    margin:12px 0;
+}
+
+.info i{
+    margin-right:5px;
+    color:#6cc17e;
+}
+
+.stats{
+    display:flex;
+    border-top:1px solid #eee;
+    border-bottom:1px solid #eee;
+    margin:15px 0;
+}
+
+.stats div{
+    flex:1;
+    padding:10px 0;
+}
+
+.stats strong{
+    display:block;
+    font-size:16px;
+}
+
+.stats span{
+    font-size:12px;
+    color:#888;
+}
+
+/* Button */
+.follow-btn, #btn{
+    display:block;
+    width:100%;
+    padding:10px;
+    background:#6cc17e;
+    color:#fff;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    border:none;
+}
+
+.follow-btn:hover, #btn:hover{
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="cover">
+        <img src="https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdjQzOC10YW5nLTEyYS1jaGVycnlibG9zc29tXzMuanBn.jpg">
+    </div>
+
+    <div class="profile">
+        <img src="anku.jpg.jpeg" alt="Profile Image">
+">
+    </div>
+
+    <div class="content">
+        <h2>Ankita Satpute</h2>
+
+        <p class="desc">
+           Web Developer
+        </p>
+
+        <div class="info">
+            <span><i class="fa-solid fa-location-dot"></i> India</span>
+            <span><i class="fa-solid fa-envelope"></i> Send E-mail</span>
+        </div>
+
+        <div class="stats">
+            <div>
+                <strong>140</strong>
+                <span>Followers</span>
+            </div>
+            <div>
+                <strong>100</strong>
+                <span>Following</span>
+            </div>
+        </div>
+
+    </div>
+
+   <div>
+    <button id="btn" onclick="follow()">Follow</button>
+    <audio id="audio_btn">
+        <source src="audio.mp3">
+    </audio>
+</div>
+
+<script>
+function follow() {
+    let btn = document.getElementById("btn");
+    let audio_btn = document.getElementById("audio_btn");
+
+    btn.innerText = "Following";
+    btn.classList.add("following");
+    audio_btn.play();
+}
+</script>
+
+</body>
+</html>
